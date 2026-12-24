@@ -89,7 +89,7 @@
   "编辑用户": "Edit user",
   "添加用户": "Add user",
   "账号与目录权限": "Account and permissions",
-  "仅允许一个连接；已有连接时拒绝新登录": "Allow one connection; reject additional logins",
+  "仅允许一个连接（FileZilla 并行传输请取消勾选）": "Allow one connection only (uncheck for parallel FileZilla transfers)",
   "留空不限制，例如 192.168.1.10; 192.168.2.0/24; ::1": "Leave blank for any IP; e.g. 192.168.1.10; 192.168.2.0/24; ::1",
   "留空保留原密码": "Leave blank to keep the current password",
   "设置登录密码": "Set a login password",

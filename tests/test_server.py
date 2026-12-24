@@ -150,6 +150,23 @@ async def test_upload_metadata_still_obeys_account_rules_and_rejects_ownership(r
     assert (root / "hello.txt").read_text() == "hello"
 
 
+async def test_parallel_uploads_with_browsing_connection(running):
+    service, root, connect, config, *_ = running
+    config.users[0].single_connection = False
+    await service.reload(config)
+
+    async def upload(name):
+        async with await connect() as conn, conn.start_sftp_client() as client:
+            async with client.open(name, "wb") as stream:
+                await stream.write(name.encode())
+
+    async with await connect() as browser, browser.start_sftp_client() as listing:
+        await asyncio.gather(upload("first.txt"), upload("second.txt"))
+        assert {"first.txt", "second.txt"} <= set(await listing.listdir("/"))
+        for name in ("first.txt", "second.txt"):
+            assert (root / name).read_bytes() == name.encode()
+
+
 async def test_accounts_and_disconnect(running):
     service, _, connect, _, events, _ = running
     for user, password in [("admin", "wrong"), ("unknown", "test-password"), ("disabled", "test-password")]:

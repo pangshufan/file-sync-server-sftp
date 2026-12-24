@@ -55,7 +55,7 @@ Deleting an account also removes its pending/failed/completed state, archived co
 
 | Setting | Behavior |
 | --- | --- |
-| Single connection | Enabled by default. Rejects a new login when that userid is already connected; does not evict the existing connection. Different users can connect concurrently. |
+| Single connection | Enabled by default. An existing login blocks new connections for that userid. For parallel FileZilla uploads, stop the server, edit the user and uncheck “Allow one connection only” under Account and permissions → Connection limit. Save and start the server. Connections from any allowed IP can then use that account concurrently and share its sync progress. |
 | Login IP / CIDR | Multiple IPs/networks, separated by semicolons in the UI. Empty means unrestricted. IPv4 and IPv6 are supported. |
 | Account enabled | Disabled accounts cannot log in. |
 | Root directory | Client `/` maps to the selected local directory. |
