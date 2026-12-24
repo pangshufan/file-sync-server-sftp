@@ -129,7 +129,7 @@ class UserDialog(QDialog):
         form = QFormLayout()
         self.userid = QLineEdit(self.identifier)
         self.userid.setReadOnly(True)
-        self.single_connection = QCheckBox(tr('仅允许一个连接；已有连接时拒绝新登录'))
+        self.single_connection = QCheckBox(tr('仅允许一个连接（FileZilla 并行传输请取消勾选）'))
         self.single_connection.setChecked(user.single_connection if user else True)
         self.allowed_ips = QLineEdit("; ".join(user.allowed_ips) if user else "")
         self.allowed_ips.setPlaceholderText(tr('留空不限制，例如 192.168.1.10; 192.168.2.0/24; ::1'))
